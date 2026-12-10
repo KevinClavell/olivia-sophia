@@ -1,6 +1,12 @@
 # Olivia Sophia · Baby Shower
 
-The animated invitation website.
+The animated invitation website. Plain HTML, no build step.
 
-- English and Spanish: https://kevinclavell.github.io/olivia-sophia/
-- Spanish only: https://kevinclavell.github.io/olivia-sophia/es/
+| Page | What it is |
+|---|---|
+| `/` | Formal invitation: envelope, short opening, the card. English and Spanish. |
+| `/es/` | Formal invitation, Spanish only. |
+| `/abuelas/` | Long opening with the Bible verses, Spanish only. |
+| `/story/` | Long opening with the Bible verses, English and Spanish. |
+
+Hosting on Render: New > Static Site, pick this repository, branch `render`, build command `true`, publish directory `./`.
