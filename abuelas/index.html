@@ -638,7 +638,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
           <textarea id="rsvp-note" name="note" rows="2" maxlength="300"></textarea>
         </div>
         <p class="error" id="rsvp-error" role="alert" hidden></p>
-        <div class="actions"><button type="submit" class="btn btn-primary" id="rsvp-send" data-en="Copy my RSVP" data-es="Copiar mi respuesta">Copiar mi respuesta</button></div>
+        <div class="actions"><button type="submit" class="btn btn-primary" id="rsvp-send" data-en="Send my RSVP" data-es="Enviar mi respuesta">Enviar mi respuesta</button></div>
         <div class="block" id="rsvp-done" hidden>
           <p class="reply" id="rsvp-text" tabindex="0"></p>
           <p class="status" id="rsvp-status" role="status"></p>
@@ -1446,7 +1446,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
     if (note) lines.push(S('lNote') + ': ' + note);
     return lines.join('\n');
   }
-  var FORM = {"url": "", "name": "", "going": "", "note": "", "yes": "Sí, ahí estaré / Yes, I'll be there", "no": "No podré ir / Sorry, I can't make it"}, sent = null;
+  var FORM = {"url": "https://docs.google.com/forms/d/e/1FAIpQLSeWIaz32tzgxy_ex_dps_9Y3RpPi6gSRO3LHwg8L7SLqUptXg/formResponse", "name": "entry.713884227", "going": "entry.1104142892", "note": "entry.1943703132", "yes": "Sí, ahí estaré / Yes, I'll be there", "no": "No podré ir / Sorry, I can't make it"}, sent = null;
   function sendForm() {
     var btn = $('#rsvp-send'), err = $('#rsvp-error'), yes = $('#rsvp-yes').checked, data = new URLSearchParams();
     data.append(FORM.name, $('#rsvp-name').value.trim());
