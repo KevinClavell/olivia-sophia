@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Olivia Sophia · Gift Registry</title>
+<meta name="description" content="The gift registry for Olivia Sophia's baby shower, on Babylist.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5EAD9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Olivia Sophia · Gift Registry">
+<meta property="og:description" content="The gift registry for Olivia Sophia's baby shower, on Babylist.">
+<meta property="og:url" content="https://olivia-sophia.onrender.com/registry/en/">
+<meta property="og:image" content="https://olivia-sophia.onrender.com/preview-registry-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23D99491'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-style='italic' font-size='26' text-anchor='middle' fill='%23FFF6EE'%3EOS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+/* Layout: one thing on the page. The invitation's own card (paper, gold frame, bow, flowers)
+   holds the registry instead of the event details, with a single button to Babylist. */
+:root {
+  --paper: #F5EAD9; --paper-light: #FBF5EA; --ink: #59462F; --olive: #5D5E40; --rose: #D99491;
+  --gold: #CAAD72; --sage: #C9CCA2; --sage-deep: #8D9468; --sage-ink: #3C3A24; --rule: #7B785D;
+  --serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --t0: .3s;
+  color-scheme: light;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-weight: 500; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+.page { min-height: 100%; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; gap: 8px; padding-block: 10px 28px; overflow-x: clip; }
+.bar { width: 100%; max-width: 620px; box-sizing: border-box; display: flex; justify-content: flex-end; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.lang { display: inline-flex; border: 1px solid var(--gold); border-radius: 999px; padding: 3px; gap: 2px; background: var(--paper-light); }
+.lang button { font: 600 15px/1 var(--serif); letter-spacing: .04em; color: var(--ink); background: transparent; border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--sage); color: var(--sage-ink); }
+.stage { width: 100%; max-width: min(620px, calc((100svh - 90px) * .7145)); overflow: hidden; }
+.card { --u: calc(100cqw / 1429); --k: 0.317; position: relative; width: 100%; aspect-ratio: 1429 / 2000; container-type: inline-size; overflow: hidden; }
+@media (max-width: 560px) { .stage { max-width: none; } .card { width: 106%; margin-left: -3%; } }
+.card img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.base { position: absolute; inset: 0; height: 100% !important; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3.5%, #000 96.5%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3.5%, #000 96.5%, transparent); animation: cardIn 1.2s cubic-bezier(.2, .8, .2, 1) backwards; }
+.layer { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); }
+.bow { z-index: 2; transform-origin: 56.3% 27.5%; animation: bowDrop 1.2s cubic-bezier(.3, 1.5, .5, 1) calc(var(--t0) + .2s) backwards; }
+.bow img { transform-origin: 56.3% 27.5%; animation: sway 5.5s ease-in-out infinite alternate; }
+.flowers { z-index: 2; transform-origin: 78% 82%; animation: bloom 1.8s cubic-bezier(.2, 1.1, .3, 1) calc(var(--t0) + 2.4s) backwards; }
+.flowers img { transform-origin: 80% 85%; animation: sway2 7s ease-in-out infinite alternate; }
+.sprig { z-index: 1; animation: sprig .9s cubic-bezier(.2, .9, .3, 1.25) backwards; }
+.sprig-top { animation-delay: calc(var(--t0) + 1.3s); }
+.sprig-bottom { animation-delay: calc(var(--t0) + 3.7s); }
+.name { z-index: 3; margin: 0; }
+.name img {
+  -webkit-mask-image: linear-gradient(90deg, #000 0 40%, transparent 48% 100%); mask-image: linear-gradient(90deg, #000 0 40%, transparent 48% 100%);
+  -webkit-mask-size: 250% 100%; mask-size: 250% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 0; mask-position: 0 0;
+  animation: write 1.9s cubic-bezier(.45, .05, .35, 1) calc(var(--t0) + 1.5s) backwards;
+}
+.t {
+  --S: var(--s); --B: var(--b); --L: var(--ls, 0);
+  position: absolute; z-index: 3; left: 0; right: 0; margin: 0; top: calc((var(--B) - var(--S) * var(--k)) * var(--u));
+  font-size: calc(var(--S) * var(--u)); font-weight: 500; line-height: 0; height: 0; letter-spacing: calc(var(--L) * 1em); padding-left: calc(var(--L) * 1em);
+  text-align: center; white-space: nowrap; color: var(--ink); transition: opacity .25s;
+  animation: rise .9s cubic-bezier(.2, .7, .2, 1) calc(var(--t0) + var(--d)) backwards;
+}
+.card[data-lang="es"] .t { --S: var(--s-es, var(--s)); --L: var(--ls-es, var(--ls, 0)); }
+.card.swapping .t, .card.swapping .cta { opacity: 0; }
+.t-olive { color: var(--olive); }
+.t-italic { font-style: italic; }
+.rule { position: absolute; z-index: 1; top: calc(1617 * var(--u)); height: max(1px, calc(5 * var(--u))); width: calc(229 * var(--u)); background: var(--rule); animation: draw .9s cubic-bezier(.3, .7, .2, 1) calc(var(--t0) + 3.8s) backwards; }
+.rule-l { left: calc(307 * var(--u)); transform-origin: 100% 50%; }
+.rule-r { left: calc(873 * var(--u)); transform-origin: 0 50%; }
+.cta {
+  position: absolute; z-index: 4; left: 50%; top: calc(1300 * var(--u)); translate: -50% 0;
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; padding: max(11px, calc(32 * var(--u))) max(20px, calc(64 * var(--u)));
+  border-radius: 999px; border: 1px solid var(--sage-deep); background: var(--sage); color: var(--sage-ink); text-decoration: none; white-space: nowrap;
+  font: 600 max(16px, calc(48 * var(--u)))/1.1 var(--serif); letter-spacing: .02em; box-shadow: 0 8px 18px -12px rgba(89, 70, 47, .7);
+  transition: transform .2s ease, box-shadow .2s ease, opacity .25s; animation: rise .9s cubic-bezier(.2, .7, .2, 1) calc(var(--t0) + 3.5s) backwards;
+}
+.cta:hover { transform: translateY(-2px); box-shadow: 0 12px 20px -12px rgba(89, 70, 47, .8); }
+.cta:active { transform: none; }
+@keyframes cardIn { from { opacity: 0; transform: scale(.95); } }
+@keyframes rise { from { opacity: 0; transform: translateY(.55em); filter: blur(3px); } }
+@keyframes bowDrop { 0% { opacity: 0; transform: translateY(-22%) rotate(-10deg) scale(.86); } 45% { opacity: 1; } }
+@keyframes sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+@keyframes sway2 { from { transform: rotate(-.6deg); } to { transform: rotate(.7deg); } }
+@keyframes bloom { from { opacity: 0; transform: translate(6%, 6%) scale(.72) rotate(9deg); } }
+@keyframes sprig { from { opacity: 0; transform: scale(.4) rotate(-16deg); } }
+@keyframes write { from { -webkit-mask-position: 80% 0; mask-position: 80% 0; } }
+@keyframes draw { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .card *, .card *::before { animation: none !important; } .cta { transition: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <nav class="bar" aria-label="Language" hidden>
+    <div class="lang">
+      <button type="button" id="lang-en" aria-pressed="true" lang="en">English</button>
+      <button type="button" id="lang-es" aria-pressed="false" lang="es">Español</button>
+    </div>
+  </nav>
+  <section class="stage">
+    <div class="card" id="card" data-lang="en">
+      <img class="base" src="../../assets/base.webp" alt="" width="1429" height="2000">
+      <div class="layer bow" style="--x:270;--y:0;--w:870"><img src="../../assets/bow.webp" alt="" width="870" height="619"></div>
+      <p class="t" style="--d:.8s;--s:50.4;--b:403;--ls:.125;--ls-es:.125" data-en="GIFT" data-es="LISTA DE">GIFT</p>
+      <p class="t" style="--d:.95s;--s:74.8;--b:487;--ls:.203;--ls-es:.203" data-en="REGISTRY" data-es="REGALOS">REGISTRY</p>
+      <p class="t t-olive" style="--d:1.15s;--s:44.6;--b:540;--ls:.192" data-en="FOR" data-es="PARA">FOR</p>
+      <div class="layer sprig sprig-top" style="--x:591;--y:569;--w:255"><img src="../../assets/sprig-top.webp" alt="" width="255" height="124"></div>
+      <h1 class="layer name" style="--x:267;--y:644;--w:847"><img src="../../assets/name.webp" alt="Olivia Sophia" width="847" height="272"></h1>
+      <p class="t t-olive" style="--d:2.9s;--s:89.2;--b:983;--ls:.058">BABY SHOWER</p>
+      <p class="t" style="--d:3.2s;--s:62;--b:1122;--ls:-.01;--s-es:58" data-en="Our gift registry" data-es="Nuestra lista de regalos">Our gift registry</p>
+      <p class="t" style="--d:3.3s;--s:62;--b:1192;--ls:-.01;--s-es:58" data-en="is on Babylist." data-es="está en Babylist.">is on Babylist.</p>
+      <a class="cta" href="https://my.babylist.com/edel-galvez" target="_blank" rel="noopener" data-en="Open the registry" data-es="Ver la lista de regalos">Open the registry</a>
+      <span class="rule rule-l" aria-hidden="true"></span>
+      <div class="layer sprig sprig-bottom" style="--x:582;--y:1549;--w:272"><img src="../../assets/sprig-bottom.webp" alt="" width="272" height="142"></div>
+      <span class="rule rule-r" aria-hidden="true"></span>
+      <p class="t t-olive t-italic" style="--d:4s;--s:55.4;--b:1731" data-en="With love and thanks" data-es="Con amor y gratitud">With love and thanks</p>
+      <div class="layer flowers" style="--x:658;--y:1070;--w:771"><img src="../../assets/flowers.webp" alt="" width="771" height="930"></div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var MODE = 'en', TITLES = {"en": "Olivia Sophia · Gift Registry", "es": "Lista de regalos de Olivia Sophia"}, card = document.getElementById('card');
+  var en = document.getElementById('lang-en'), es = document.getElementById('lang-es'), lang = 'en';
+  function apply(next, animate) {
+    lang = next === 'es' ? 'es' : 'en';
+    var swap = function () {
+      card.setAttribute('data-lang', lang); document.documentElement.lang = lang; document.title = TITLES[lang];
+      document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-' + lang); });
+      en.setAttribute('aria-pressed', String(lang === 'en')); es.setAttribute('aria-pressed', String(lang === 'es'));
+      card.classList.remove('swapping');
+    };
+    if (animate) { card.classList.add('swapping'); setTimeout(swap, 240); } else swap();
+  }
+  if (MODE !== 'auto') return;                       // a one-language page: nothing to switch
+  var hash = (location.hash || '').replace('#', '').toLowerCase();
+  apply((hash === 'es' || hash === 'en') ? hash : ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'), false);
+  en.addEventListener('click', function () { if (lang !== 'en') { apply('en', true); try { location.hash = 'en'; } catch (e) {} } });
+  es.addEventListener('click', function () { if (lang !== 'es') { apply('es', true); try { location.hash = 'es'; } catch (e) {} } });
+})();
+</script>
+</body>
+</html>
